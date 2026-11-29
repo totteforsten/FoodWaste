@@ -1,30 +1,29 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Sidebar } from "@/components/Sidebar";
+import { ServiceWorker } from "@/components/client";
+import { cookieLocale } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Ferry Food Waste Tracker",
-  description:
-    "Food & beverage waste tracking and KPI platform for ferry operators — kitchen, buffet, plate, and crew waste, per voyage, per outlet, per vessel.",
-  robots: { index: false, follow: false }
+  title: { default: "FerryWaste", template: "%s · FerryWaste" },
+  description: "Matsvinn ombord – registrera, följ upp och minska. Food waste tracking for ferry food & beverage operations.",
+  manifest: "/manifest.webmanifest",
+  robots: { index: false, follow: false },
+  icons: { icon: "/icon.svg", apple: "/icon-192.png" },
+  appleWebApp: { capable: true, title: "FerryWaste", statusBarStyle: "black-translucent" }
 };
+export const viewport: Viewport = { themeColor: "#003d6b", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang={cookieLocale()}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet" />
       </head>
       <body>
-        <div className="app-shell">
-          <Sidebar />
-          <main className="app-main">{children}</main>
-        </div>
+        {children}
+        <ServiceWorker />
       </body>
     </html>
   );

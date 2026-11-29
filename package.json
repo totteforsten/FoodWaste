@@ -1,8 +1,8 @@
 {
-  "name": "ferry-food-waste-tracker",
-  "version": "0.1.0",
+  "name": "ferrywaste",
+  "version": "2.0.0",
   "private": true,
-  "description": "Food & beverage waste tracking and KPI platform for ferry operators, inspired by Stena Line brand.",
+  "description": "Food & beverage waste tracking for ferries: register, follow up and reduce. Next.js + Postgres.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,15 +11,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
-    "date-fns": "^3.6.0",
-    "firebase": "^10.13.0",
-    "firebase-admin": "^12.4.0",
+    "@electric-sql/pglite": "^0.6.1",
+    "drizzle-orm": "^0.45.4",
     "lucide-react": "^0.447.0",
-    "next": "14.2.15",
+    "next": "^14.2.35",
+    "postgres": "^4.1.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "recharts": "^2.12.7",
     "server-only": "^0.0.1",
     "zod": "^3.23.8"
   },
@@ -28,7 +26,7 @@
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "eslint": "^8.57.0",
-    "eslint-config-next": "14.2.15",
+    "eslint-config-next": "^14.2.35",
     "typescript": "^5.5.3"
   },
   "engines": {

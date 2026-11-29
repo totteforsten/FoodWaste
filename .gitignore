@@ -26,3 +26,5 @@ coverage
 .swc
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+.data
